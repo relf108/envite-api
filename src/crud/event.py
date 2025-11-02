@@ -23,7 +23,6 @@ def create_event(
     db.add(location)
 
     # Create event
-    event_id = str(uuid.uuid4())
     event = event_data.creation_data(location_id)
     db.add(event)
 
@@ -32,7 +31,7 @@ def create_event(
         account = db.query(AccountModel).filter(AccountModel.id == organiser_id).first()
         if not account:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Account {organiser_id} not found")
-        organiser = EventOrganiser(event_id=event_id, account_id=organiser_id)
+        organiser = EventOrganiser(event_id=event.id, account_id=organiser_id)
         db.add(organiser)
 
     # Add invited accounts
@@ -40,10 +39,10 @@ def create_event(
         account = db.query(AccountModel).filter(AccountModel.id == invited_id).first()
         if not account:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Account {invited_id} not found")
-        invited = EventInvited(event_id=event_id, account_id=invited_id)
+        invited = EventInvited(event_id=event.id, account_id=invited_id)
         db.add(invited)
 
     db.commit()
     db.refresh(event)
 
-    return {"id": event_id, "message": "Event created successfully"}
+    return {"id": event.id, "message": "Event created successfully"}

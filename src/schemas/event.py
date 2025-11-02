@@ -6,7 +6,7 @@ from pydantic import BaseModel, Secret
 
 from src.models.event import Event as DbEvent
 from src.schemas.account import Account
-from utils import encrypt_password
+from src.utils import encrypt_password
 
 
 class Location(BaseModel):
@@ -32,7 +32,7 @@ class EventCreate(BaseModel):
     title: str
     description: str
     location: LocationCreate
-    organiser_ids: list[str] = []
+    organiser_ids: list[str]
     invited_ids: list[str] = []
 
     def creation_data(self, location_id: str) -> DbEvent:

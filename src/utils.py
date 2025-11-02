@@ -2,7 +2,7 @@
 
 import bcrypt
 
-from secrets import master_password
+from private import master_password
 
 
 def encrypt_password(password: str) -> str:

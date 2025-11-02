@@ -6,3 +6,4 @@ flake.lock
 .envrc
 requests
 secrets.py
+private.py
