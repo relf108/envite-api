@@ -32,3 +32,12 @@ class Account(BaseModel):
     id: str
     password: Secret[str]
     name: str
+
+    @classmethod
+    def from_db(cls, db_account: DbAccount) -> "Account":
+        """Create an Account model from a DB Account."""
+        return cls(
+            id=db_account.id,
+            password=db_account.password,
+            name=db_account.name,
+        )
