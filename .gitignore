@@ -1,0 +1,7 @@
+**/__pycache__
+.direnv
+flake.lock
+.vscode
+.vscode/launch.json
+.envrc
+requests
