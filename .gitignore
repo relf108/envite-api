@@ -5,3 +5,4 @@ flake.lock
 .vscode/launch.json
 .envrc
 requests
+secrets.py

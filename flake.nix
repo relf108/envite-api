@@ -29,6 +29,8 @@
                   sqlalchemy
                   requests
                   psycopg2
+                  bcrypt
+                  pytest
                 ]);
             };
         });

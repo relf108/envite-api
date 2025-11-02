@@ -8,7 +8,6 @@ from sqlalchemy.orm import Session
 from src.database import get_db
 from src.models.account import Account as AccountModel
 from src.models.associations import EventInvited, EventOrganiser
-from src.models.event import Event as EventModel
 from src.models.location import Location as LocationModel
 from src.schemas.event import EventCreate
 
@@ -25,14 +24,7 @@ def create_event(
 
     # Create event
     event_id = str(uuid.uuid4())
-    event = EventModel(
-        id=event_id,
-        event_password=event_data.event_password,
-        organiser_password=event_data.organiser_password,
-        title=event_data.title,
-        description=event_data.description,
-        location_id=location_id,
-    )
+    event = event_data.creation_data(location_id)
     db.add(event)
 
     # Add organisers

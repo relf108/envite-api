@@ -1,3 +1,6 @@
 [project]
 name = "envite-api"
 version = "0.0.1"
+
+[tool.ruff.lint]
+per-file-ignores = {"tests/**" = ["S105", "PLR2004", "INP001"]}
